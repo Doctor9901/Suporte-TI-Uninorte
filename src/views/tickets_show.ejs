@@ -1,0 +1,43 @@
+<h2>Chamado #<%= ticket.id %> — <%= ticket.title %></h2>
+
+<div class="ticket">
+  <p><b>Status:</b> <%= ticket.status %></p>
+  <p><b>Prioridade:</b> <%= ticket.priority %></p>
+  <p><b>Autor:</b> <%= ticket.author?.name %> (<%= ticket.author?.email %>)</p>
+  <p><b>Descrição:</b></p>
+  <pre class="pre"><%= ticket.description %></pre>
+  <p><b>Criado em:</b> <%= new Date(ticket.createdAt).toLocaleString('pt-BR') %></p>
+</div>
+
+<% if (currentUser && currentUser.role === 'admin') { %>
+  <form method="post" action="/tickets/<%= ticket.id %>/status" class="form">
+    <label>Alterar status
+      <select name="status">
+        <option value="aberto" <%= ticket.status==='aberto'?'selected':'' %>>Aberto</option>
+        <option value="em_andamento" <%= ticket.status==='em_andamento'?'selected':'' %>>Em andamento</option>
+        <option value="resolvido" <%= ticket.status==='resolvido'?'selected':'' %>>Resolvido</option>
+        <option value="fechado" <%= ticket.status==='fechado'?'selected':'' %>>Fechado</option>
+      </select>
+    </label>
+    <button type="submit">Salvar</button>
+  </form>
+<% } %>
+
+<h3>Comentários</h3>
+<% if (ticket.comments && ticket.comments.length > 0) { %>
+  <% ticket.comments.forEach(comment => { %>
+    <div class="card" style="margin: 10px 0;">
+      <p><strong><%= comment.user.name %></strong> - <%= new Date(comment.createdAt).toLocaleString('pt-BR') %></p>
+      <pre class="pre"><%= comment.content %></pre>
+    </div>
+  <% }) %>
+<% } else { %>
+  <p>Nenhum comentário ainda.</p>
+<% } %>
+
+<form method="post" action="/tickets/<%= ticket.id %>/comments" class="form">
+  <label>Adicionar comentário:
+    <textarea name="content" rows="3" placeholder="Digite seu comentário..."></textarea>
+  </label>
+  <button type="submit">Adicionar Comentário</button>
+</form>

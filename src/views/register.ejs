@@ -1,0 +1,33 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2>Cadastro de Usuário</h2>
+    <% if (typeof error !== 'undefined') { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/register" class="form">
+      <label>
+        Nome completo:
+        <input type="text" name="name" required>
+      </label>
+      <label>
+        E-mail:
+        <input type="email" name="email" required>
+      </label>
+      <label>
+        Senha:
+        <input type="password" name="password" required>
+      </label>
+      <label>
+        Tipo de usuário:
+        <select name="role" required>
+          <option value="comum">Usuário</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </label>
+      <button type="submit">Cadastrar</button>
+    </form>
+    <div class="hint">
+      <a href="/login">Já tem conta? Faça login</a>
+    </div>
+  </div>
+</div>
